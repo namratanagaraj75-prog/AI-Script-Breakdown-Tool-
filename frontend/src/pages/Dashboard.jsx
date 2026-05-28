@@ -15,6 +15,9 @@ import {
   Wand2,
 } from "lucide-react";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8001";
+
 export default function Dashboard() {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -46,7 +49,7 @@ export default function Dashboard() {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8001/analyze-script",
+        `${API_BASE_URL.replace(/\/$/, "")}/analyze-script`,
         formData,
       );
 

@@ -13,11 +13,17 @@ load_dotenv()
 # Create FastAPI app
 app = FastAPI()
 
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "*").split(",")
+    if origin.strip()
+]
+
 # Enable CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=cors_origins,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -32,6 +38,12 @@ genai.configure(api_key=gemini_api_key)
 
 # Load Gemini model
 model = genai.GenerativeModel("gemini-2.5-flash")
+
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
 
 # Function to extract text from PDF
 def extract_text_from_pdf(path):
